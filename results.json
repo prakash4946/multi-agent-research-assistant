@@ -1,0 +1,250 @@
+{
+  "data": "synthetic invented corpus; figures are made up, not real-world facts",
+  "llm_used": false,
+  "n_documents": 15,
+  "n_questions": 6,
+  "planner_pipeline": {
+    "citation_coverage": 1.0,
+    "citation_validity": 1.0,
+    "facet_completeness": 1.0,
+    "keyword_coverage": 1.0,
+    "mean_tool_calls": 3.3333,
+    "mean_sentences": 3.3333
+  },
+  "no_planner_baseline": {
+    "citation_coverage": 1.0,
+    "citation_validity": 1.0,
+    "facet_completeness": 0.875,
+    "keyword_coverage": 0.9722,
+    "mean_tool_calls": 1.0,
+    "mean_sentences": 3.0
+  },
+  "per_question": [
+    {
+      "question": "Compare solar and wind on cost and risk.",
+      "expected_facets": [
+        [
+          "solar",
+          "cost"
+        ],
+        [
+          "solar",
+          "risk"
+        ],
+        [
+          "wind",
+          "cost"
+        ],
+        [
+          "wind",
+          "risk"
+        ]
+      ],
+      "planner_completeness": 1.0,
+      "baseline_completeness": 0.75,
+      "planner_citations": [
+        "solar-cost",
+        "solar-risk",
+        "wind-cost",
+        "wind-risk"
+      ],
+      "baseline_citations": [
+        "wind-cost",
+        "solar-cost",
+        "solar-risk"
+      ]
+    },
+    {
+      "question": "How do battery storage and hydro compare on efficiency?",
+      "expected_facets": [
+        [
+          "battery storage",
+          "efficiency"
+        ],
+        [
+          "hydro",
+          "efficiency"
+        ]
+      ],
+      "planner_completeness": 1.0,
+      "baseline_completeness": 1.0,
+      "planner_citations": [
+        "battery-storage-efficiency",
+        "hydro-efficiency"
+      ],
+      "baseline_citations": [
+        "battery-storage-efficiency",
+        "hydro-efficiency",
+        "battery-storage-risk"
+      ]
+    },
+    {
+      "question": "What are the cost, efficiency and risk of solar?",
+      "expected_facets": [
+        [
+          "solar",
+          "cost"
+        ],
+        [
+          "solar",
+          "efficiency"
+        ],
+        [
+          "solar",
+          "risk"
+        ]
+      ],
+      "planner_completeness": 1.0,
+      "baseline_completeness": 1.0,
+      "planner_citations": [
+        "solar-cost",
+        "solar-efficiency",
+        "solar-risk"
+      ],
+      "baseline_citations": [
+        "solar-cost",
+        "solar-efficiency",
+        "solar-risk"
+      ]
+    },
+    {
+      "question": "Compare wind, hydro and battery storage on cost.",
+      "expected_facets": [
+        [
+          "battery storage",
+          "cost"
+        ],
+        [
+          "hydro",
+          "cost"
+        ],
+        [
+          "wind",
+          "cost"
+        ]
+      ],
+      "planner_completeness": 1.0,
+      "baseline_completeness": 1.0,
+      "planner_citations": [
+        "wind-cost",
+        "battery-storage-cost",
+        "hydro-cost"
+      ],
+      "baseline_citations": [
+        "battery-storage-cost",
+        "wind-cost",
+        "hydro-cost"
+      ]
+    },
+    {
+      "question": "What risks and efficiency tradeoffs does wind have?",
+      "expected_facets": [
+        [
+          "wind",
+          "efficiency"
+        ],
+        [
+          "wind",
+          "risk"
+        ]
+      ],
+      "planner_completeness": 1.0,
+      "baseline_completeness": 1.0,
+      "planner_citations": [
+        "wind-efficiency",
+        "wind-risk"
+      ],
+      "baseline_citations": [
+        "wind-efficiency",
+        "wind-cost",
+        "wind-risk"
+      ]
+    },
+    {
+      "question": "Compare solar and battery storage on cost, efficiency and risk.",
+      "expected_facets": [
+        [
+          "battery storage",
+          "cost"
+        ],
+        [
+          "battery storage",
+          "efficiency"
+        ],
+        [
+          "battery storage",
+          "risk"
+        ],
+        [
+          "solar",
+          "cost"
+        ],
+        [
+          "solar",
+          "efficiency"
+        ],
+        [
+          "solar",
+          "risk"
+        ]
+      ],
+      "planner_completeness": 1.0,
+      "baseline_completeness": 0.5,
+      "planner_citations": [
+        "solar-cost",
+        "solar-efficiency",
+        "solar-risk",
+        "battery-storage-cost",
+        "battery-storage-efficiency",
+        "battery-storage-risk"
+      ],
+      "baseline_citations": [
+        "battery-storage-efficiency",
+        "battery-storage-risk",
+        "battery-storage-cost"
+      ]
+    }
+  ],
+  "example_answer": {
+    "question": "Compare solar and wind on cost and risk.",
+    "answer": "Solar installation cost fell to 900 credits per kilowatt in the synthetic dataset. [solar-cost] Solar risk includes intermittency when cloud cover reduces generation. [solar-risk] Wind turbine cost is 1300 credits per kilowatt in the synthetic dataset. [wind-cost] Wind risk includes variable output during calm weather periods. [wind-risk]",
+    "tool_calls": [
+      {
+        "tool": "search_corpus",
+        "query": "solar cost",
+        "returned": [
+          "solar-cost",
+          "solar-efficiency",
+          "solar-risk"
+        ]
+      },
+      {
+        "tool": "search_corpus",
+        "query": "solar risk",
+        "returned": [
+          "solar-risk",
+          "solar-cost",
+          "solar-efficiency"
+        ]
+      },
+      {
+        "tool": "search_corpus",
+        "query": "wind cost",
+        "returned": [
+          "wind-cost",
+          "wind-efficiency",
+          "wind-risk"
+        ]
+      },
+      {
+        "tool": "search_corpus",
+        "query": "wind risk",
+        "returned": [
+          "wind-risk",
+          "wind-efficiency",
+          "wind-cost"
+        ]
+      }
+    ]
+  }
+}
