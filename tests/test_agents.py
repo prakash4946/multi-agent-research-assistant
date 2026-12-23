@@ -50,5 +50,37 @@ class TestAgents(unittest.TestCase):
         self.assertEqual(len(answer.tool_calls), 1)
 
 
+
+class TestSecurityBounds(unittest.TestCase):
+    def setUp(self):
+        self.corpus = build_corpus()
+        self.assistant = ResearchAssistant(self.corpus)
+
+    def test_search_k_is_clamped(self):
+        researcher = self.assistant.researcher
+        self.assertLessEqual(len(researcher.search_corpus("solar cost", k=10**9)), 50)
+        self.assertEqual(len(researcher.search_corpus("solar cost", k=0)), 1)
+        self.assertEqual(len(researcher.search_corpus("solar cost", k=-3)), 1)
+
+    def test_tool_call_log_is_bounded_and_queries_truncated(self):
+        researcher = self.assistant.researcher
+        for _ in range(150):
+            researcher.search_corpus("solar cost " + "x" * 500)
+        self.assertLessEqual(len(researcher.tool_calls), 100)
+        self.assertTrue(all(len(c["query"]) <= 200
+                            for c in researcher.tool_calls))
+
+    def test_subquery_count_is_capped(self):
+        from src.agents import SubQuery
+        subs = [SubQuery("solar", "cost", "solar cost")] * 200
+        evidence = self.assistant.researcher.research(subs)
+        self.assertLessEqual(len(evidence), 24)
+
+    def test_request_log_is_per_request_after_many_calls(self):
+        for _ in range(120):
+            self.assistant.researcher.search_corpus("solar cost")
+        answer = self.assistant.answer("Compare solar and wind on cost and risk.")
+        self.assertEqual(len(answer.tool_calls), 4)
+
 if __name__ == "__main__":
     unittest.main()
